@@ -39,7 +39,7 @@ export function displayTexturedScene(){
         crate_normal: texLoader.load('./images/crate0_normal.png', function(){
             renderer.render(scene, camera)
         }),
-        earth: texLoader.load('./images/earth.jpg', function(){
+        basketball: texLoader.load('./images/Basketball.png', function(){
             renderer.render(scene, camera)
         }),
         wall: texLoader.load('./images/stone.jpg', function(texture){
@@ -118,11 +118,11 @@ export function displayTexturedScene(){
     rightWall.material = new THREE.MeshStandardMaterial(wall.materialParams)
     rightWall.material.map = textures[wall.name]
 
-    //Adding google earth
+    //Adding basket ball
     geometry = new THREE.SphereGeometry(50, 40, 40)
     let sphere = new THREE.Mesh(geometry)
     sphere.materialParams = {}
-    sphere.name = 'earth'
+    sphere.name = 'basketball'
     sphere.position.set(200, 50, -50)
     sphere.castShadow = true
     scene.add(sphere)
