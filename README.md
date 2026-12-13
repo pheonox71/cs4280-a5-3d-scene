@@ -1,55 +1,36 @@
-# Starter Project
-A starter web project powered by webpack
+# Textured 3D Scene with three.js
 
-## Instructions
-After you clone or download this repository from GitHub, run the following to install required NPM packages. You only need to do this once.
+An interactive, animated 3D scene built with [three.js](https://threejs.org/). Made for **CS 4280 – Computer Graphics** at Weber State University (Spring 2024).
+
+## What it does
+
+- A room with a textured floor and stone walls, and a textured basketball sphere as the centerpiece.
+- Image textures with bump and normal maps (for example the wooden crate) on physically based materials (`MeshStandardMaterial`).
+- Procedurally generated textures in `textures.js` (sinusoidal, checkerboard and custom patterns).
+- A lighting setup that combines ambient, directional, point and spot lights.
+- An animation loop plus a [dat.GUI](https://github.com/dataarts/dat.gui) control panel.
+
+## Tech
+
+JavaScript (ES modules), three.js r120, WebGL, dat.GUI, webpack 4
+
+## Run it
+
+The build tooling dates from 2020 (webpack 4, node-sass 4), so an older Node.js release (12 to 14) works best.
 
 ```bash
 npm install
-```
-
-Run the following to start the local development server:
-
-```bash
 npm start
 ```
 
-Visit http://localhost:8080/ in your browser (Chrome and/or Firefox are recommended) to view your site. With the development server running, any change you make is compiled and seen automatically in the browser.
+Then open the local address that webpack-dev-server prints.
 
-**NOTE**: All your HTML/CSS/Javascript code should go into the correct folders/files under the `src` folder and not under `dist` folder. 
+## Layout
 
-When you are done with development and ready to deploy your application, run the following command:
-project from `src` to `dist`:
+- `src/javascripts/main.js`: scene, materials, lights and animation
+- `src/javascripts/textures.js`: procedural texture generators
+- `src/images/`: texture images
 
-```bash
-npm run deploy
-```
+## Credits
 
-This command will compile your application into the `dist` folder. It's the contents of this folder that you upload to the weber server for final deployment.
-
-## Troubleshooting
-If you have issues installing this tool, please follow these instructions:
-
-### Mac
-```bash
-npm install -g n
-n 12.20.0
-sudo npm install
-```
-Please, verify that you have the original package.json file.
-
-Reference link: https://stackoverflow.com/questions/47008159/how-to-downgrade-node-version
-
-### Windows
-First, let's install nvm-windows: https://github.com/coreybutler/nvm-windows
-
-```bash
-nvm install 12.20.0
-nvm use 12.20.0
-npm install -g yarn
-npm install
-```
-Please, verify that you have the original package.json file. If you are still having issues, please remove node_modules/ and packages-lock.json
-
-# Acknowledgement
-This project is originally based from Prof. PhD. Abdulmalek Al-Gahmi [CS 4280 Computer Graphics Course](https://github.com/WSU-FALL-2020/cs4280-inclass)
+Built on the course's webpack starter project (MIT license, see `LICENSE`). Some texture images were supplied with the course materials.
